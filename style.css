@@ -1,0 +1,166 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html,
+body{
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+body[data-theme="dark"]{
+    background-color: black;
+    color: white;
+}
+body[data-theme="dark"] .main{
+    background-color: rgb(105, 134, 123);
+    color: white;
+}
+body[data-theme="dark"] .top{
+    background-color: rgb(113, 99, 44)
+}
+body[data-theme="dark"] .add{
+    background-color: rgb(57, 67, 101);
+    color: white;
+}
+body[data-theme="dark"] .tasks{
+    background-color: rgb(4, 95, 109);
+    color: white;
+}
+body[data-theme="dark"] .task{
+    background-color: rgb(57, 139, 143);
+    color: white;
+}
+
+
+
+.main{
+    min-height: 80%;
+    height: auto;
+    width: 60%;
+    padding: 20px;
+    background-color: aquamarine;
+}
+
+h1{
+    margin: 10px 20px;
+    text-align: center;
+}
+.top{
+    display: flex;
+    background-color: cornsilk;
+    padding: 20px;
+    /* border-radius: 20px; */
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border: 2px solid rgb(204, 186, 99);
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+}
+.search-box{
+    padding: 5px;
+}
+.top-right-btns{
+    display: flex;
+    gap: 20px;
+}
+.filter{
+    padding: 5px 20px ;
+    background-color: rgb(247, 229, 36);
+    border-radius: 10px;
+}
+.add{
+    padding: 5px 20px ;
+    background-color: rgb(104, 135, 239);
+    border-radius: 10px;
+    border: 1px solid black
+}
+.theme-btn{
+    font-size: 20px;
+    background-color: transparent;
+    padding: 0px 5px;
+    border-radius: 10px;
+}
+
+
+
+
+.tasks{
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    /* border-radius: 20px; */
+    background-color: rgb(48, 203, 227);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.task{
+    display: flex;
+    padding: 10px;
+    border-radius: 10px;
+    justify-content: space-between;
+    background-color: rgb(139, 225, 230);
+}
+.task-btns{
+    display: flex;
+    gap: 10px;
+}
+.task-btn{
+    padding: 5px;
+    border-radius: 7px;
+}
+.complete{
+    background-color: rgb(248, 166, 172);
+}
+.edit{
+    background-color: orange;
+}
+.delete{
+    background-color: red;
+}
+
+
+
+
+.form{
+    height: 100%;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.623);
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+form{
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 15px;
+}
+form input{
+    padding: 4px 10px;
+}
+.form-top{
+    display: flex;
+    justify-content: space-between;
+    width: 50%;
+    color: white;
+    font-size: 40px;
+}
+.close{
+    padding: 5px;
+    border-radius: 5px;
+}
