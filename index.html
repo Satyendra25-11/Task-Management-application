@@ -59,6 +59,69 @@
 
 
 
+    <div class="event-delegation">
+        <p>Event Propagation Demonstration</p>
+        <div class="grandparent">
+            <h2>grandparent</h2>
+            <div class="parent">
+                <h3>parent</h3>
+               <div class="child">
+                <h4>child</h4>
+                <button class="btn">Click to Trigger Event</button>
+               </div>
+            </div>
+        </div>
+    </div>
+
+
+    <section class="rendering">
+        <h2>here is the step by step process of "Browser Rendering"</h2>
+        <div class="render-box">
+            <h2>Step 1: HTML Download</h2>
+            <h3>The browser sends a request.</h3>
+            <h3>Nothing is visible yet.</h3>
+        </div>
+        <div class="render-box">
+            <h2>Step 2: Parsing</h2>
+            <h3>Browser reads the HTML character by character.</h3>
+        </div>
+        <div class="render-box">
+            <h2>Step 3: Tokenization</h2>
+            <h3>The browser converts every piece into tokens.</h3>
+            <div class="example">
+                <img src="./exampleImages/Tokenization.png" alt="">
+            </div>
+        </div>
+        <div class="render-box">
+            <h2>Step 4: DOM Tree</h2>
+            <h3>Now browser builds objects.</h3>
+            <img src="./exampleImages/DOM tree.png" alt="">
+            <h3>JavaScript works with this tree.</h3>
+        </div>
+        <div class="render-box">
+            <h2>Step 5: CSS Parsing</h2>
+            <h3>Now browser downloads CSS.</h3>
+            <img src="./exampleImages/CSS parsing.png" alt="">
+            <h3>Browser parses CSS.</h3>
+        </div>
+        <div class="render-box">
+            <h2>Step 6: CSSOM Tree</h2>
+            <h3>Browser converts CSS into another tree.</h3>
+            <img src="./exampleImages/CSSOM tree.png" alt="">
+        </div>
+        <div class="render-box">
+            <h2>Step 7: Render Tree</h2>
+            <h3>Browser combines</h3>
+            <h1>"DOM Tree  + CSSOM Tree"</h1>
+            <img src="./exampleImages/render tree.png" alt="">
+        </div>
+    </section>
+
+    <div class="image">
+        <img src="./browser-rendering.png" alt="">
+    </div>
+
+
     <script src="script.js"></script>
 </body>
 

@@ -99,28 +99,171 @@ form.addEventListener("submit", (event) => {
   tasks.appendChild(task);
 
 
-  completeBtn.addEventListener("click", () => {
-    completeBtn.textContent = "Completed";
-    completeBtn.style.backgroundColor = "green";
-  });
 
-  editBtn.addEventListener("click", () => {
-    editingTask = task;
+  // completeBtn.addEventListener("click", () => {
+  //   completeBtn.textContent = "Completed";
+  //   completeBtn.style.backgroundColor = "green";
+  // });
 
-    addTaskBtn.textContent = "Update"
-    formDiv.style.display = "flex";
-    form[0].value = task.dataset.taskName;
-    form[1].value = task.dataset.category;
+  // editBtn.addEventListener("click", () => {
+  //   editingTask = task;
+
+  //   addTaskBtn.textContent = "Update"
+  //   formDiv.style.display = "flex";
+  //   form[0].value = task.dataset.taskName;
+  //   form[1].value = task.dataset.category;
     
-  });
+  // });
 
-  deleteBtn.addEventListener("click", () => {
-    task.remove();
-  });
+  // deleteBtn.addEventListener("click", () => {
+  //   task.remove();
+  // });
+
+
+
+
+    // IT IS CREATED USING EVENT DELEGATION
+
+  //  if(event.target.matches(".complete")){
+  //     // completeBtn.textContent = "Completed";
+  //     // completeBtn.style.backgroundColor = "green";
+  //   }
+
+  //   if(event.target.matches(".edit")){
+  //  editingTask = task;
+
+  //   addTaskBtn.textContent = "Update"
+  //   formDiv.style.display = "flex";
+  //   form[0].value = task.dataset.taskName;
+  //   form[1].value = task.dataset.category;
+  //   }
+    
+  //   if(event.target.matches(".delete")){
+  //     task.remove();
+  //   }
+
   }
-
-  
 
   form.reset();
   formDiv.style.display = "none";
 });
+
+
+
+
+// IT IS CREATED USING EVENT DELEGATION
+
+  tasks.addEventListener('click',(event)=>{
+    event.stopPropagation()
+    // console.log(event.target);
+
+    let completeBtn = event.target.closest(".complete , .completed")
+    // if(!matchedElement) return;
+    if(completeBtn){
+       if(completeBtn.classList.contains('complete')){
+      completeBtn.classList.remove('complete');
+     completeBtn.classList.add('completed')
+      completeBtn.textContent = "Completed"
+      console.log(completeBtn);
+      // matchedElement.style.backgroundColor = "green"
+    }else if(completeBtn.classList.contains('completed')){
+      completeBtn.classList.remove('completed');
+      completeBtn.classList.add('complete')
+       completeBtn.textContent = "Complete"
+    }
+    return
+    }
+   
+    
+      //  matchedElement.classList.add('completed')
+      // console.log(matchedElement);
+
+   const editBtn = event.target.closest(".edit")
+    if(editBtn){
+      const currentTask = editBtn.closest('.task')
+      editingTask = currentTask
+
+    addTaskBtn.textContent = "Update"
+    formDiv.style.display = "flex";
+    form[0].value = currentTask.dataset.taskName;
+    form[1].value = currentTask.dataset.category;
+
+      return
+    }
+    
+
+    const deleteBtn = event.target.closest('.delete')
+    if(deleteBtn.classList.contains("delete")){
+      const currentTask = deleteBtn.closest('.task')
+      currentTask.remove()
+      return
+    }
+    
+  })
+
+
+
+
+
+const searchBox = document.querySelector('.search-box')
+
+searchBox.addEventListener('input',()=>{
+  const searchValue = searchBox.value.toLowerCase();
+  const allTasks = document.querySelectorAll(".task")
+
+  allTasks.forEach(task => {
+    const taskText = task.querySelector('h3').textContent.toLowerCase();
+
+    if(taskText.includes(searchValue)){
+      task.style.display = "flex"
+    }else{
+      task.style.display = "none"
+    }
+  });
+})
+
+
+
+
+
+
+
+const grandparent = document.querySelector('.grandparent')
+const parent = document.querySelector('.parent')
+const child = document.querySelector('.child')
+const btn = document.querySelector('.btn')
+
+
+btn.addEventListener('click',()=>{
+  console.log("Bubbling : Button");
+})
+
+child.addEventListener('click',()=>{
+  console.log("Bubbling : Child");
+})
+
+grandparent.addEventListener('click',()=>{
+  console.log("Bubbling : Grandparent");
+})
+
+parent.addEventListener('click',()=>{
+  console.log("Bubbling : Perent");
+})
+
+
+
+btn.addEventListener('click',()=>{
+  console.log("Capturing : Button");
+},true)
+
+child.addEventListener('click',()=>{
+  console.log("Capturing : Child");
+},true)
+
+grandparent.addEventListener('click',()=>{
+  console.log("Capturing : Grandparent");
+},true)
+
+parent.addEventListener('click',()=>{
+  console.log("Capturing : Perent");
+},true)

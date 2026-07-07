@@ -5,9 +5,11 @@
 }
 html,
 body{
-    height: 100%;
+    min-height: 100vh;
     width: 100%;
     display: flex;
+    flex-direction: column;
+    gap: 50px;
     justify-content: center;
     align-items: center;
 }
@@ -39,8 +41,9 @@ body[data-theme="dark"] .task{
 
 
 .main{
-    min-height: 80%;
-    height: auto;
+    margin-top: 5%;
+    /* min-height: 35%; */
+    height: 80vh;
     width: 60%;
     padding: 20px;
     background-color: aquamarine;
@@ -119,6 +122,9 @@ h1{
 .complete{
     background-color: rgb(248, 166, 172);
 }
+.completed{
+    background-color: green;
+}
 .edit{
     background-color: orange;
 }
@@ -163,4 +169,88 @@ form input{
 .close{
     padding: 5px;
     border-radius: 5px;
+}
+
+
+
+
+
+
+
+.event-delegation{
+    height: 70vh;
+    width: 60%;
+    background-color: rgb(165, 241, 161);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center ;
+    position: relative;
+}
+.event-delegation p{
+position: absolute;
+top: 5%;
+left: 10%;
+}
+.grandparent{
+    height: 70%;
+    width: 80%;
+    background-color: rgb(114, 183, 179);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center ;
+}
+.parent{
+    height: 80%;
+    width: 80%;
+    background-color: rgb(129, 175, 82);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center ;   
+}
+.child{
+    height: 60%;
+    width: 80%;
+    background-color: blanchedalmond;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center ;  
+}
+.btn{
+    padding: 10px 20px;
+}
+
+
+
+
+
+.rendering{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background-color: goldenrod;
+    padding: 20px;
+}
+.render-box{
+    background-color: burlywood;
+    padding: 10px;
+}
+.render-box img{
+    height: 50%;
+    width: 50%;
+}
+
+
+
+.image{
+    height: 50%;
+    width: 60%;
+}
+.image img{
+    height: 100%;
+    width: 100%;
+
 }
